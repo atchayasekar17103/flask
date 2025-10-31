@@ -10,10 +10,11 @@ from docx.oxml.ns import qn
 import os
 
 # ---------- Flask Setup ----------
-app = Flask(__name__, static_folder="frontend", static_url_path="")
+app = Flask(__name__)
 CORS(app)
 
-FILE_PATH = "Smart_Procurement_Products.xlsx"
+# Adjust file path for Vercel deployment
+FILE_PATH = os.path.join(os.path.dirname(__file__), "..", "Smart_Procurement_Products.xlsx")
 
 # ---------- Load Excel ----------
 def load_all_sheets():
@@ -36,7 +37,7 @@ df = load_all_sheets()
 @app.route("/")
 def serve_home():
     # Loads your frontend HTML file
-    return send_from_directory(app.static_folder, "index.html")
+    return send_from_directory(os.path.join(os.path.dirname(__file__), "..", "frontend"), "index.html")
 
 # ---------- Search ----------
 @app.route("/search", methods=["GET"])
